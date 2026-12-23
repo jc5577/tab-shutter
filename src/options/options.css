@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#59636e, #9198a1);
+  --border: light-dark(#d1d9e0, #3d444d);
+  --accent: light-dark(#0969da, #4493f8);
+  --error: light-dark(#cf222e, #f85149);
+}
+
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+}
+
+#pattern {
+  width: 100%;
+}
+
+#pattern,
+#preview,
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+
+#preview {
+  margin: 8px 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#error {
+  margin: 8px 0 0;
+  color: var(--error);
+}
+
+#preview:empty,
+#error:empty {
+  display: none;
+}
+
+table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 8px;
+  color: var(--muted);
+  text-align: left;
+}
+
+td {
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+}
+
+td:first-child {
+  width: 120px;
+}
+
+td button {
+  padding: 2px 6px;
+  border-color: transparent;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+td button:hover {
+  border-color: var(--border);
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}

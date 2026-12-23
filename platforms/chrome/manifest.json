@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Shutter",
+  "description": "Screenshot an area or the visible tab, save it with a filename pattern, and copy the file path.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "clipboardWrite", "downloads", "offscreen", "scripting", "storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Shutter: capture and copy path"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" }
+    },
+    "capture-visible": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Capture the visible tab immediately"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
