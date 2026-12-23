@@ -52,9 +52,19 @@ Default: `tab-shutter/${YYYY}-${MM}-${DD}/${hh}-${mm}-${ss}_${host}`
 src/                shared code: capture flow, area overlay, pattern, settings, options page
 platforms/chrome/   manifest, platform.js, offscreen document
 scripts/build.mjs   src/ + platforms/<browser>/ → dist/<browser>/
-test/               unit tests (npm test)
+test/               unit tests
+test/browser/       tests that drive the built extension in headless Chrome
 ```
 
-### Adding Firefox
+## Tests
+
+- `npm test`: filename pattern unit tests.
+- `npm run test:browser`: builds, then captures real screenshots in headless Chrome. Takes about a minute. Needs Chrome for Testing or Chromium, because regular Chrome ignores `--load-extension`: run `npx playwright install chromium`, or set `CHROME_PATH`.
+
+## Adding Firefox
 
 Create `platforms/firefox/` with a `manifest.json` and a `platform.js` exporting `toDownloadUrl(dataUrl)`, `copyText(text)` and `cleanup()`. The build picks the folder up automatically. Firefox background scripts have a DOM, so no offscreen document is needed.
+
+## License
+
+[MIT](LICENSE)

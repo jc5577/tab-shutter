@@ -2,9 +2,12 @@
   "name": "tab-shutter",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test 'test/*.test.js'"
+    "test": "node --test 'test/*.test.js'",
+    "test:browser": "node scripts/build.mjs chrome && node --test --test-concurrency=3 'test/browser/*.test.js'"
   }
 }
