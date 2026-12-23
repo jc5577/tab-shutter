@@ -132,6 +132,17 @@
         setTimeout(() => chrome.runtime.sendMessage({ op: 'capture', area }), 50)));
   };
 
+  // Esc and Enter close the overlay on key press; keep their release from reaching the page too.
+  const swallowRelease = ({ code }) => {
+    const onRelease = (event) => {
+      if (event.code !== code) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.removeEventListener('keyup', onRelease, true);
+    };
+    window.addEventListener('keyup', onRelease, true);
+  };
+
   function onKey(event) {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -146,8 +157,10 @@
       render();
     } else if (event.type === 'keydown' && event.key === 'Escape') {
       close();
+      swallowRelease(event);
     } else if (event.type === 'keydown' && event.key === 'Enter' && !start) {
       finish();
+      swallowRelease(event);
     }
   }
 
