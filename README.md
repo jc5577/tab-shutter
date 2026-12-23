@@ -4,11 +4,28 @@ Browser extension: screenshot a selected area, a page element, or the visible pa
 
 ## Install (Chrome)
 
+1. Download `tab-shutter-<version>.zip` from [Releases](https://github.com/jc5577/tab-shutter/releases) and unzip it.
+2. Move the `tab-shutter` folder somewhere permanent, such as your home folder. Chrome loads the extension from it every time, so don't delete it.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the `tab-shutter` folder.
+5. Optional: click the puzzle-piece icon in the toolbar and pin Tab Shutter.
+
+If **Load unpacked** is missing or blocked, your company's Chrome policy doesn't allow it; ask IT.
+
+### Update
+
+1. Download and unzip the new version, then replace the old `tab-shutter` folder with it. Keep the same name and location, or Chrome treats it as a new extension and your settings are lost.
+2. Open `chrome://extensions` and click reload on the Tab Shutter card.
+
+## Build from source
+
 1. `npm run build` (no dependencies to install)
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. **Load unpacked** → select `dist/chrome`.
 
 After changing code, run the build again and click reload on the extension card.
+
+`npm run zip` builds `dist/tab-shutter-<version>.zip` for sharing. The version comes from `package.json`.
 
 ## Use
 
@@ -51,6 +68,7 @@ Default: `tab-shutter/${YYYY}-${MM}-${DD}/${hh}-${mm}-${ss}_${host}`
 ```
 src/                shared code: capture flow, area overlay, pattern, settings, options page
 platforms/chrome/   manifest, platform.js, offscreen document
+scripts/zip.mjs     packs the Chrome build for sharing
 scripts/build.mjs   src/ + platforms/<browser>/ → dist/<browser>/
 test/               unit tests
 test/browser/       tests that drive the built extension in headless Chrome

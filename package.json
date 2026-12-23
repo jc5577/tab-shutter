@@ -7,6 +7,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "zip": "node scripts/zip.mjs",
     "test": "node --test 'test/*.test.js'",
     "test:browser": "node scripts/build.mjs chrome && node --test --test-concurrency=3 'test/browser/*.test.js'"
   }
